@@ -8,28 +8,57 @@
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playwrite+DE+SAS:wght@100..400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dongle&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="cursor">
-        <img src="assets/images/cursor.png" alt="cursor">
+    <div class="first-screen" id="first-screen">
+        <div class="FS-text-container">
+            <div class="FS-text-box-1">
+                <h1 class="white-text hidden" id="FS-text-box-1-dot-1">.</h1>
+                <h1 class="white-text hidden" id="FS-text-box-1-dot-2">.</h1>
+                <h1 class="white-text hidden" id="FS-text-box-1-dot-3">.</h1>
+                <h1 class="white-text hidden" id="FS-text-box-1-dot-4">.</h1>
+            </div>
+            <div class="FS-text-box-2 hidden" id="FS-text-box-2">
+                <h1 class="FS-text-1 white-text" id="FS-text-1">Welcome to the website</h1>
+                <h2 class="FS-text-2 white-text" id="FS-text-2">JavaScript Team Project</h2>
+                <h3 class="FS-text-3 white-text" id="FS-text-3">LJS, OOO</h3>
+            </div>
+        </div>
     </div>
-    <header>
+    <header class="hidden">
 
     </header>
     <main>
-        <article class="banner-section">
-            <div id="banner-title-text" class="banner-title-text playwrite-de-sas-400"></div>
-            <svg class="banner-svg" viewBox="0 0 1817 175" xmlns="http://www.w3.org/2000/svg">
-                <path id="background-line-1" d="M 0 0 Q 75 99 378 109 T 663 70 T 192 104 T 1817 175" stroke="black" stroke-width="20" fill="transparent"/>
-            </svg>
+        <article class="main-container">
+            <section class="section-1" id="section-1">
+                <div class="enter-screen-trigger-box" id="enter-screen-trigger-box">
+                    <div class="EST-box-line box-line-top"></div>
+                    <div class="EST-box-line box-line-bottom"></div>
+                    <div class="EST-box-line box-line-left"></div>
+                    <div class="EST-box-line box-line-right"></div>
+                    <div class="EST-box-edge top-right"></div>
+                    <div class="EST-box-edge top-left"></div>
+                    <div class="EST-box-edge bottom-right"></div>
+                    <div class="EST-box-edge bottom-left"></div>
+                    <div class="enter-screen-trigger" id="enter-screen-trigger">
+                        <div class="EST-line line-top hidden"></div>
+                        <div class="EST-line line-bottom hidden"></div>
+                        <div class="EST-line line-left hidden"></div>
+                        <div class="EST-line line-right hidden"></div>
+                        <div class="EST-edge top-right hidden"></div>
+                        <div class="EST-edge top-left hidden"></div>
+                        <div class="EST-edge bottom-right hidden"></div>
+                        <div class="EST-edge bottom-left hidden"></div>
+                        <div class="EST-item1-box"><div class="EST-item1-img" id="EST-item1-img"></div></div>
+                    </div>
+                </div>
+            </section>
+            <section class="section-2"></section>
+            <section></section>
+            <section></section>
+            <section></section>
         </article>
-        <div class="main-container">
-            <article class="game-section">
-                <div id="caracter" class="caracter"></div>
-                <div id="boss" class="boss"></div>
-            </article>
-        </div>
     </main>
     <footer>
 

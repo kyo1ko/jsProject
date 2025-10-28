@@ -1,10 +1,9 @@
 /* setting */
 
-.playwrite-de-sas-400 {
-    font-family: "Playwrite DE SAS", cursive;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
+.dongle-regular {
+  font-family: "Dongle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
 /* global css */
@@ -13,7 +12,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    transition: all 0.3 ease-in-out;
 }
 
 html, body {
@@ -21,8 +19,13 @@ html, body {
     height: 100%;
     background-color: rgb(249, 249, 249);
     font-size: 16px;
-    cursor: none;
     position: relative;
+    scrollbar-width: 0;
+    scroll-behavior: smooth;
+}
+
+body::-webkit-scrollbar {
+    display: none;
 }
 
 a {
@@ -35,17 +38,97 @@ ul, ol {
     padding-left: 0;
 }
 
-#cursor {
-    width: 30px;
-    height: 30px;
-    position: fixed;
-    pointer-events: none;
-    z-index: 1000;
+.screen-up {
+    transform: translateY(-100vh);
 }
 
-#cursor > img {
+.white-text {
+    color: white;
+}
+
+.black-text {
+    color: white;
+}
+
+/* first screen */
+
+.first-screen {
+    position: fixed;
     width: 100%;
+    height: 100%;
+    transition: all 0.5s ease-in-out;
+    background-color: black;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.FS-text-container {
+    width: 70%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+}
+
+.FS-text-box-1 {
+    display: flex;
+    gap: 30px;
+}
+
+.FS-text-box-1 > h1 {
+    font-size: 6rem;
+
+}
+
+.FS-text-box-2 {
+    margin-left: 100px;
+    border: 1px solid white;
+    padding: 20px 20px;
     height: auto;
+    width: fit-content;
+}
+
+.FS-text-1 {
+    white-space: nowrap;
+    font-size: 2rem;
+    overflow: hidden;
+    width: 0;
+}
+
+.FS-text-2 {
+    white-space: nowrap;
+    font-size: 2rem;
+    overflow: hidden;
+    width: 0;
+}
+
+.FS-text-3 {
+    white-space: nowrap;
+    font-size: 1rem;
+    overflow: hidden;
+    width: 0;
+}
+
+.text-animation-1 {
+    animation: textAnimation1 3s steps(30);
+}
+
+.text-animation-2 {
+    animation: textAnimation1 3s steps(20);
+}
+
+.text-animation-3 {
+    animation: textAnimation1 1s steps(10);
+}
+
+@keyframes textAnimation1 {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
 }
 
 /* header */
@@ -57,6 +140,7 @@ header {
     backdrop-filter: blur(5px);
     position: fixed;
     z-index: 100;
+    transition: all 0.5s ease-in-out;
 }
 
 /* main */
@@ -70,102 +154,183 @@ main {
     align-items: center;
 }
 
-/* banner-section */
-
-.banner-section {
-    position: relative;
-    width: 100%;
-    height: 50vh;
-}
-
-.banner-title-text {
-    font-size: 5rem;
-    position: absolute;
-    top: 50%;
-    right: 10%;
-    width: auto;
-    background:linear-gradient(90deg,#000 50%,#0000 0) right/200% 100%;
-}
-
-.bannerTitleAnimation-class {
-    animation: bannerTitleAnimation 1.3s linear 1.8s;
-}
-
-.banner-title-text::before {
-    font-family: "Playwrite DE SAS", cursive;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 5rem;
-    content :"Dice Lorem";
-    color: #0000;
-    padding: 0 5px;
-    background: inherit;
-    background-image: linear-gradient(90deg,#fff 50%,#000 0);
-    -webkit-background-clip:text;
-        background-clip:text;
-}
-
-@keyframes bannerTitleAnimation {
-    50%{background-position: left}
-    100%{background-position: left}
-}
-
-.banner-svg {
-    top: 50%;
-    position: absolute;
-    width: 100%;
-    height: 50%;
-}
-
 /* main container */
 
 .main-container {
     position: relative;
-    top: 100px;
     width: 80%;
     height: auto;
     max-width: 1200px;
 }
 
-/* game section */
+/* section 1 */
 
-.game-section {
-    position: relative;
-    width: 100%;
-    height: 400px;
-    background-image: url(assets/images/gameBackground.png);
-    background-position: 50%, 100%;
-    background-repeat: no-repeat;
-    background-size: cover;
+body {
     overflow: hidden;
 }
 
-.caracter {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    background-image: url(assets/images/gameCaracter1.png);
-    background-size: contain;
-    width: 100px;
-    aspect-ratio: 1;
-    transition: all 0.3s ease-out;
-    z-index: 10;
+.section-1 {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("assets/images/item1Background.png");
+    background-position: 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transition: all 0.5s ease-in-out;
+    overflow: hidden;
 }
 
-@keyframes jump {
-    0% {animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);}
-    50% {transform: translateY(-50px); animation-timing-function: cubic-bezier(0.5, 0, 1, 1);}
-    100% {}
+.enter-screen-trigger-box {
+    position: relative;
+    width: 1000px;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.boss {
+.EST-box-line {
+    border-top: 1px dashed rgb(0, 47, 255);
+    border-left: 1px dashed rgb(0, 47, 255);
     position: absolute;
-    top: 40%;
-    right: 0;
-    background-image: url(assets/images/gameBoss.png);
-    background-size: contain;
-    width: 150px;
-    aspect-ratio: 1;
-    transition: all 0.3s linear;
+}
+
+.box-line-top {
+    width: 10000px;
+    height: 1px;
+    top: -0.5px;
+}
+
+.box-line-bottom {
+    width: 10000px;
+    height: 1px;
+    bottom: -0.5px;
+}
+
+.box-line-left {
+    width: 1px;
+    height: 10000px;
+    left: -0.5px;
+}
+
+.box-line-right {
+    width: 1px;
+    height: 10000px;
+    right: -0.5px;
+}
+
+.EST-box-edge {
+    background-color: rgb(0, 47, 255);
+    position: absolute;
+    width: 10px;
+    height: 10px;
+}
+
+.EST-edge {
+    background-color: white;
+    position: absolute;
+    width: 10px;
+    height: 10px;
+}
+
+.top-right {
+    top: -5px;
+    right: -5px;
+}
+
+.top-left {
+    top: -5px;
+    left: -5px;
+}
+
+.bottom-right {
+    bottom: -5px;
+    right: -5px;
+}
+
+.bottom-left {
+    bottom: -5px;
+    left: -5px;
+}
+
+.enter-screen-trigger {
+    position: relative;
+    width: 0;
+    height: 0;
+    transition: 0;
+}
+
+.EST-line {
+    border-top: 1px dashed white;
+    border-left: 1px dashed white;
+    position: absolute;
+}
+
+.line-top {
+    width: 10000px;
+    height: 1px;
+    transform: translateX(-50%);
+    top: -0.5px;
+}
+
+.line-bottom {
+    width: 10000px;
+    height: 1px;
+    transform: translateX(-50%);
+    bottom: -0.5px;
+}
+
+.line-left {
+    width: 1px;
+    height: 10000px;
+    transform: translateY(-50%);
+    left: -0.5px;
+}
+
+.line-right {
+    width: 1px;
+    height: 10000px;
+    transform: translateY(-50%);
+    right: -0.5px;
+}
+
+.EST-item1-box {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.EST-item1-img {
+    background-image: url("assets/images/item1.png");
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    width: 1600px;
+    aspect-ratio: 1024/626;
+}
+
+/* section 2 */ 
+
+.section-2 {
+    width: 100%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+/* ect */
+
+.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+}
+
+.display-none {
+    display: none;
 }
