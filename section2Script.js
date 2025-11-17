@@ -1,26 +1,45 @@
 const canvasWidth = 1100;
-const canvasHeight = 600;
+const canvasHeight = 1000;
 const centerX = canvasWidth / 2;
 const centerY = canvasHeight / 2;
 
 const imgWidth = 522;
 const imgHeight = 314;
 
-const g = 9.8;
-const shoeMass = 0.34;
-const defaultLineLength = 0.08;
+const g = 3;
+const shoeMass = 0.1;
+const G = shoeMass * g;
+const k = 0.005;
+const c = 0.002;
+const defaultLineLength = centerY / 2;
+const dt = 1;
 
-let totalFX, totalFY;
-let totalAX, totalAY;
-let totalVX, totalVY;
-let positionX, positionY;
-const firstPositionX = centerX - imgWidth / 2;
-const firstPositionY = centerY - imgHeight / 2;
-positionX = firstPositionX;
-positionY = firstPositionY;
+let positionX = centerX - imgWidth / 2;
+let positionY = centerY - imgHeight / 2;
+let velocityX = 0;
+let velocityY = 0;
 
-function forceCalculate() {
-
+function forceCalculate(PX, PY, VX, VY) {
+    const shoeX = PX + imgWidth / 2;
+    const shoeY = PY + imgHeight / 2;
+    const dx = shoeX - centerX;
+    const dy = shoeY - 0;
+    const lineLength = Math.sqrt(dx * dx + dy * dy);
+    let tensionFX = 0;
+    let tensionFY = 0;
+    
+    if (lineLength > defaultLineLength) {
+        const tensionMagnitude = k * (lineLength - defaultLineLength);
+        tensionFX = -tensionMagnitude * (dx / lineLength);
+        tensionFY = -tensionMagnitude * (dy / lineLength);
+    }
+    
+    const dampingFX = -c * VX;
+    const dampingFY = -c * VY;
+    const totalFX = tensionFX + dampingFX;
+    const totalFY = tensionFY + dampingFY + G;
+    
+    return { x: totalFX, y: totalFY };
 }
 
 window.onload = function() {
@@ -96,9 +115,28 @@ window.onload = function() {
         ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
 
-    function draw() {
+function draw() {
+        if (!isDragging) {
+            const force = forceCalculate(positionX, positionY, velocityX, velocityY);
+            const accelerationX = force.x / shoeMass;
+            const accelerationY = force.y / shoeMass;
+            
+            velocityX += accelerationX * dt;
+            velocityY += accelerationY * dt;
+            positionX += velocityX * dt;
+            positionY += velocityY * dt;
+        }
         clear();
+        
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(centerX, 0);
+        ctx.lineTo(positionX + imgWidth / 2, positionY + imgHeight / 2);
+        ctx.stroke();
         ctx.drawImage(img, positionX, positionY, imgWidth, imgHeight);
+        
+        requestAnimationFrame(draw);
     }
 
     img.onload = function() {
@@ -116,8 +154,9 @@ window.onload = function() {
 
         if (positionX && mx < positionX + imgWidth && positionY && my < positionY + imgHeight) {
             isDragging = true;
+            velocityX = 0;
+            velocityY = 0;
         }
-
         startX = mx;
         startY = my;
     }
@@ -140,8 +179,6 @@ window.onload = function() {
 
             positionX += dx;
             positionY += dy;
-
-            draw();
 
             startX = mx;
             startY = my;
