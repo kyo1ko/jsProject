@@ -42,7 +42,7 @@ function forceCalculate(PX, PY, VX, VY) {
     return { x: totalFX, y: totalFY };
 }
 
-window.onload = function() {
+document.addEventListener("DOMContentLoaded", () => {
     const box1 = document.getElementById("box1");
     const box2 = document.getElementById("box2");
     const box3 = document.getElementById("box3");
@@ -93,7 +93,7 @@ window.onload = function() {
     observer3.observe(box3);
     observer4.observe(box4);
 
-    const canvas = document.querySelector("canvas");
+    const canvas = document.querySelector("canvas.shoe-animation-canvas");
     const ctx = canvas.getContext("2d");
     const BB = canvas.getBoundingClientRect();
     const offsetX = BB.left;
@@ -115,7 +115,7 @@ window.onload = function() {
         ctx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
 
-function draw() {
+    function draw() {
         if (!isDragging) {
             const force = forceCalculate(positionX, positionY, velocityX, velocityY);
             const accelerationX = force.x / shoeMass;
@@ -184,4 +184,4 @@ function draw() {
             startY = my;
         }
     }
-}
+});
