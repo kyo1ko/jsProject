@@ -25,6 +25,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const targetBarSelector = ".graph-bar-wrapper-3"; 
 
+    function animateCount(element, target, duration) {
+        let startTime = null;
+        const startValue = 0;
+
+        function step(currentTime) {
+            if (!startTime) startTime = currentTime;
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+
+            const currentValue = Math.floor(progress * (target - startValue) + startValue);
+            element.textContent = currentValue + "%";
+
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        }
+        requestAnimationFrame(step);
+    }
+
     const observer6 = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             const barBody = entry.target.querySelector(".graph-bar-wrapper");        
@@ -32,32 +50,71 @@ document.addEventListener("DOMContentLoaded", () => {
             const isTargetBar = entry.target.querySelector(targetBarSelector);
 
             if (entry.isIntersecting) {
+                ctx2.clearRect(0, 0, width, height);
                 percent.classList.remove("bottom-0");
                 barBody.classList.remove("bottom-9999");
+                animateCount(percent, parseInt(percent.dataset.per), 1000);
                 if (isTargetBar) {
-                    ctx2.clearRect(0, 0, width, height);
                     isTargetBar.addEventListener("transitionend", drawCanvasCircle, { once: true });
                 }
 
             } else {
+                ctx2.clearRect(0, 0, width, height);
                 percent.classList.add("bottom-0");
                 barBody.classList.add("bottom-9999");
                 if (isTargetBar) {
-                    ctx2.clearRect(0, 0, width, height);
                     isTargetBar.removeEventListener("transitionend", drawCanvasCircle);
                 }
             }
         });
     }, {rootMargin: '-200px 0px -250px 0px'});
 
+    function animationLine(sX, sY, eX, eY, duration) {
+        let sTime = null;
+
+        function animationLoop(cTime) {
+            sTime = sTime ? sTime : cTime;
+            const eTime = cTime - sTime;
+            let progress = eTime / duration;
+            const cX = sX + (eX - sX) * progress;
+            const cY = sY + (eY - sY) * progress;
+
+            ctx2.beginPath();
+            ctx2.moveTo(sX, sY);
+            ctx2.lineTo(cX, cY);
+            ctx2.strokeStyle = "#141313";
+            ctx2.lineWidth = 3;
+            ctx2.stroke();
+
+            if (progress < 1) {
+                requestAnimationFrame(animationLoop);
+            }
+        }
+        requestAnimationFrame(animationLoop);
+    }
+
     bar.forEach(item => {
         observer6.observe(item);
     });
+
     function drawCanvasCircle() {
         ctx2.beginPath();
-        ctx2.arc(85, 275, 10, 0, Math.PI * 2);
-        ctx2.fillStyle = "#0b0604ff";
+        ctx2.arc(85, 276, 6, 0, Math.PI * 2);
+        ctx2.fillStyle = "#141313";
         ctx2.fill();
-        console.log("원 그리기 완료!");
+        animationLine(85, 276, 275, 214, 500);
+        setTimeout(() => {
+            ctx2.beginPath();
+            ctx2.arc(275, 214, 6, 0, Math.PI * 2);
+            ctx2.fillStyle = "#141313";
+            ctx2.fill();
+            animationLine(275, 216, 465, 93, 500);
+            setTimeout(() => {
+                ctx2.beginPath();
+                ctx2.arc(465, 93, 6, 0, Math.PI * 2);
+                ctx2.fillStyle = "#141313";
+                ctx2.fill();
+            }, 500);
+        }, 500);
     }
 });

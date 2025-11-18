@@ -625,7 +625,9 @@ header {
   font-family: var(--font-bold);
   font-size: 32px;
   position: absolute;
-  left: calc(50% - 30px);
+  left: 50%;
+  text-align: center;
+  transform: translateX(-45%);
   transition: all 1s ease-in-out;
 }
 
