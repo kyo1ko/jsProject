@@ -86,7 +86,7 @@ window.onload = function() {
                 entry.target.classList.add("left-9999");
             }
         });
-    }, {rootMargin: '-100px 0px -550px 0px'});
+    }, {rootMargin: '-200px 0px -550px 0px'});
 
     observer1.observe(box1);
     observer2.observe(box2);
