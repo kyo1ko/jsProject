@@ -378,7 +378,7 @@ header {
 
 .section-box-1 {
   position: absolute;
-  top: 300px;
+  top: 200px;
   left: 0; 
   width: 250px;
   height: 150px;
@@ -395,7 +395,7 @@ header {
 
 .section-box-2 {
   position: absolute;
-  top: 300px;
+  top: 200px;
   left: 300px;
   width: 250px;
   height: 300px;
@@ -404,7 +404,7 @@ header {
 
 .section-box-3 {
   position: absolute;
-  top: 300px;
+  top: 200px;
   left: 0;
   width: 550px;
   height: 250px;
@@ -450,7 +450,7 @@ header {
 
 .section-box-4 {
   position: absolute;
-  top: 300px;
+  top: 200px;
   right: 0; 
   width: 500px;
   height: 500px;

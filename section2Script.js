@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 targrtElement.classList.add("left-9999");
             }
         });
-    }, {rootMargin: '600px 0px 500px 0px'});
+    }, {rootMargin: '600px 0px 400px 0px'});
 
     const observer2 = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -77,23 +77,20 @@ document.addEventListener("DOMContentLoaded", () => {
             const targetId = entry.target.getAttribute("data-target");
             const targrtElement = document.getElementById(targetId);
             if (entry.isIntersecting) {
-                targrtElement.classList.remove("left-9999");
+                targrtElement.classList.remove("right-9999");
             } else {
-                targrtElement.classList.add("left-9999");
+                targrtElement.classList.add("right-9999");
             }
         });
-    }, {rootMargin: '500px 0px 600px 0px'});
+    }, {rootMargin: '550px 0px 500px 0px'});
 
     observer1.observe(trigger1);
     observer2.observe(trigger2);
     observer2.observe(trigger3);
-    observer2.observe(trigger4);
+    observer3.observe(trigger4);
 
     const canvas = document.querySelector("canvas.shoe-animation-canvas");
     const ctx = canvas.getContext("2d");
-    const BB = canvas.getBoundingClientRect();
-    const offsetX = BB.left;
-    const offsetY = BB.top;
     const img = new Image();
     canvas.width = canvasWidth;
     canvas.height = canvasHeight;
@@ -139,22 +136,39 @@ document.addEventListener("DOMContentLoaded", () => {
         draw();
     }
 
+// 기존의 전역 변수 offsetX, offsetY 선언 부분은 지우거나 무시해도 됩니다.
+    // const BB = canvas.getBoundingClientRect();  <-- 이 부분 삭제 권장
+    // const offsetX = BB.left;                    <-- 이 부분 삭제 권장
+    // const offsetY = BB.top;                     <-- 이 부분 삭제 권장
+
     function mouseDown(e) {
         e.preventDefault();
         e.stopPropagation();
 
-        let mx = parseInt(e.clientX - offsetX);
-        let my = parseInt(e.clientY - offsetY);
+        // 1. 클릭할 때마다 현재 캔버스의 위치를 새로 구해야 함 (스크롤 대응)
+        const BB = canvas.getBoundingClientRect();
+        const mx = e.clientX - BB.left;
+        const my = e.clientY - BB.top;
 
         isDragging = false;
 
-        if (positionX && mx < positionX + imgWidth && positionY && my < positionY + imgHeight) {
+        // 2. 충돌 감지 범위 수정 (좌측(X), 상단(Y) 경계 체크 추가)
+        // 기존 코드: mx < positionX + imgWidth (오른쪽만 체크함)
+        // 수정 코드: mx > positionX && mx < positionX + imgWidth (왼쪽, 오른쪽 모두 체크)
+        if (
+            mx > positionX && 
+            mx < positionX + imgWidth && 
+            my > positionY && 
+            my < positionY + imgHeight
+        ) {
             isDragging = true;
             velocityX = 0;
             velocityY = 0;
+            
+            // 드래그 시작점 갱신
+            startX = mx;
+            startY = my;
         }
-        startX = mx;
-        startY = my;
     }
 
     function mouseUp(e) {
@@ -168,8 +182,11 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             e.stopPropagation();
 
-            let mx = parseInt(e.clientX - offsetX);
-            let my = parseInt(e.clientY - offsetY);
+            // 1. 이동 중에도 현재 캔버스 위치 기준 좌표 계산
+            const BB = canvas.getBoundingClientRect();
+            const mx = e.clientX - BB.left;
+            const my = e.clientY - BB.top;
+
             let dx = mx - startX;
             let dy = my - startY;
 

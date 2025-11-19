@@ -25,6 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const targetBarSelector = ".graph-bar-wrapper-3"; 
 
+    const lockScroll = () => document.body.style.overflow = "hidden";
+    const unlockScroll = () => document.body.style.overflow = "";
+
     function animateCount(element, target, duration) {
         let startTime = null;
         const startValue = 0;
@@ -55,6 +58,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 barBody.classList.remove("bottom-9999");
                 animateCount(percent, parseInt(percent.dataset.per), 1000);
                 if (isTargetBar) {
+                    if (document.body.style.overflow !== "hidden") {
+                        entry.target.scrollIntoView({ behavior: "smooth", block: "center" });
+                        lockScroll();
+                    }
                     isTargetBar.addEventListener("transitionend", drawCanvasCircle, { once: true });
                 }
 
@@ -64,6 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 barBody.classList.add("bottom-9999");
                 if (isTargetBar) {
                     isTargetBar.removeEventListener("transitionend", drawCanvasCircle);
+                    unlockScroll();
                 }
             }
         });
@@ -114,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ctx2.arc(465, 93, 6, 0, Math.PI * 2);
                 ctx2.fillStyle = "#141313";
                 ctx2.fill();
+                unlockScroll();
             }, 500);
         }, 500);
     }
