@@ -63,6 +63,14 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Circle';
+    src: url('assets/fonts/DungGeunMo.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 /* === global css === */
 
 * {
@@ -76,7 +84,7 @@
   outline: none;
 }
 
-:root {
+:root:not(.section-deco-2, .section-deco-4) {
   --font: Pretendard;
   
   --color-brand-primary: #e08f6b;
@@ -485,15 +493,16 @@ header {
   margin-top: 100px;
 }
 .section-deco-2, .section-deco-4 {
-  width: 100%;
+  width: calc(100% - 70px);
   height: 30px;
-  padding: 0 35px;
-  margin: 0;
+  padding: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
   overflow: hidden; 
-  font-family: var(--font-extralight);
-  font-weight: 200;
+  font-family: 'Circle', monospace !important;
+  font-weight: 400;
   color: var(--color-text-primary);
-  font-size: 12px;
+  font-size: 20px;
   text-align: center;
   letter-spacing: 1.2px;
   line-height: 30px;
@@ -516,7 +525,7 @@ header {
   width: auto;
   height: auto;
   margin: 0;
-  font-family: var(--font-bold);
+  font-family: 'Circle', monospace !important;
   font-weight: 700;
   color: var(--color-text-primary);
   font-size: clamp(60px, 10vw, 160px); 
@@ -635,9 +644,7 @@ header {
   font-family: var(--font-bold);
   font-size: 32px;
   position: absolute;
-  left: 50%;
-  text-align: center;
-  transform: translateX(-45%);
+  left: calc(50% - 30px);
   transition: all 1s ease-in-out;
 }
 
