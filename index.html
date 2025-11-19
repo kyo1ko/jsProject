@@ -8,6 +8,9 @@
         <link rel="icon" type="image/ico" href="assets/images/Logo.ico">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
         <link rel="stylesheet" href="style.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
     </head>
     <body>
         <header class="header">
@@ -33,14 +36,18 @@
         <main class="main">
             <section class="section" id="home" aria-labelledby="product-title">
                 <div class="section-puzzle-box">
-                    <img src="assets/images/section-1-puzzle-part-1.png" alt="신발 퍼즐 조각 1">
-                    <img src="assets/images/section-1-puzzle-part-2.png" alt="신발 퍼즐 조각 2">
-                    <img src="assets/images/section-1-puzzle-part-3.png" alt="신발 퍼즐 조각 3">
-                    <img src="assets/images/section-1-puzzle-part-4.png" alt="신발 퍼즐 조각 4">
-                    <img src="assets/images/section-1-puzzle-part-5.png" alt="신발 퍼즐 조각 5">
-                    <img src="assets/images/section-1-puzzle-part-6.png" alt="신발 퍼즐 조각 6">
-                    <img src="assets/images/section-1-puzzle-part-7.png" alt="신발 퍼즐 조각 7">
-                    <img src="assets/images/section-1-puzzle-part-8.png" alt="신발 퍼즐 조각 8">
+                    <img src="assets/images/section-1-puzzle-part-1.png" alt="part 1">
+                    <img src="assets/images/section-1-puzzle-part-2.png" alt="part 2">
+                    <img src="assets/images/section-1-puzzle-part-3.png" alt="part 3">
+                    <img src="assets/images/section-1-puzzle-part-4.png" alt="part 4">
+                    <img src="assets/images/section-1-puzzle-part-5.png" alt="part 5">
+                    <img src="assets/images/section-1-puzzle-part-6.png" alt="part 6">
+                    <img src="assets/images/section-1-puzzle-part-7.png" alt="part 7">
+                    <img src="assets/images/section-1-puzzle-part-8.png" alt="part 8">
+                    <img src="assets/images/section-1-puzzle-part-9.png" alt="part 9">
+                    <img src="assets/images/section-1-puzzle-part-10.png" alt="part 10">
+                    <img src="assets/images/section-1-puzzle-part-11.png" alt="part 11">
+                    <img src="assets/images/section-1-puzzle-part-12.png" alt="part 12">
                 </div>
                 <div class="section-content">
                     <h1 class="section-content-2" id="product-title">Volcanic High-2500</h1>
@@ -56,35 +63,41 @@
                 
                 <canvas class="shoe-animation-canvas"></canvas>
                 <div class="canvas-behind"></div>
-
-                <div class="section-boxes" id="boxes">
-                    <div>
-                        <div class="section-box-1 left-9999 section-box" id="box1">
-                            <img src="assets/images/item2_1740_1048.png" alt="섹션 2 박스 1 이미지">
-                        </div>
-                        <img class="section-box-2 left-9999 section-box" id="box2" src="assets/images/section-2-box-3.png" alt="섹션 2 박스 2 이미지"/>
-                        <div class="section-box-3 left-9999 section-box" id="box3">
-                            <div class="section-box-3-1">
-                                <div>
-                                    <span>Notice</span>
-                                    <span>: This is not a real site.</span>
-                                </div>
-                                <div>
-                                    <p>It is a fictional brand page created for a personal project. All products are for demonstration purposes only.</p>
+                <div class="scroll-track">
+                    <div class="section-boxes" id="boxes">
+                        <div>
+                            <div class="section-box-1 left-9999 section-box" id="box1">
+                                <img src="assets/images/item2_1740_1048.png" alt="섹션 2 박스 1 이미지">
+                            </div>
+                            <img class="section-box-2 left-9999 section-box" id="box2" src="assets/images/section-2-box-3.png" alt="섹션 2 박스 2 이미지"/>
+                            <div class="section-box-3 left-9999 section-box" id="box3">
+                                <div class="section-box-3-1">
+                                    <div>
+                                        <span>Notice</span>
+                                        <span>: This is not a real site.</span>
+                                    </div>
+                                    <div>
+                                        <p>It is a fictional brand page created for a personal project. All products are for demonstration purposes only.</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                        <article class="section-box-4 left-9999 section-box" id="box4">
+                            <h2>Kicks.js</h2>
+                            <p>
+                                Kicks.js is a fashion brand that explores the intersection where the logic of code meets street
+                                sensibility. Inspired by the developers, designers, and creators who build our digital world, we fuse
+                                the syntax and structure of programming languages (especially JavaScript) with modern sneaker design.
+                            </p>
+                        </article>
                     </div>
-                    <article class="section-box-4 left-9999 section-box" id="box4">
-                        <h2>Kicks.js</h2>
-                        <p>
-                            Kicks.js is a fashion brand that explores the intersection where the logic of code meets street
-                            sensibility. Inspired by the developers, designers, and creators who build our digital world, we fuse
-                            the syntax and structure of programming languages (especially JavaScript) with modern sneaker design.
-                        </p>
-                    </article>
+                    <div>
+                        <div class="trigger" id="trigger1" data-target="box1"></div>
+                        <div class="trigger" id="trigger2" data-target="box2"></div>
+                        <div class="trigger" id="trigger3" data-target="box3"></div>
+                        <div class="trigger" id="trigger4" data-target="box4"></div>
+                    </div>
                 </div>
-                
                 <div class="section-deco" aria-hidden="true">
                     <p class="section-deco-2">
                         0faj3wec2q /////////// 0faj3wec2q /////////// 0faj3wec2q /////////// 0faj3wec2q /////////// 0faj3wec2q
@@ -175,10 +188,12 @@
                 <img class="footer-logo" src="assets/images/Logo.png" alt="푸터 로고">
             </div>
         </footer>
-        <script src="section1Script.js"></script>
-        <script src="section2Script.js"></script>
-        <script src="section3Script.js"></script>
-        <script src="decoScript.js"></script>
-        <script src="ect.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+        <script type="module" src="section1Script.js"></script>
+        <script type="module" src="section2Script.js"></script>
+        <script type="module" src="section3Script.js"></script>
+        <script type="module" src="decoScript.js"></script>
+        <script type="module" src="ect.js"></script>
     </body>
 </html>

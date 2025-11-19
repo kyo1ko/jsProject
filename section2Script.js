@@ -43,55 +43,51 @@ function forceCalculate(PX, PY, VX, VY) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const box1 = document.getElementById("box1");
-    const box2 = document.getElementById("box2");
-    const box3 = document.getElementById("box3");
-    const box4 = document.getElementById("box4");
+    const trigger1 = document.getElementById("trigger1");
+    const trigger2 = document.getElementById("trigger2");
+    const trigger3 = document.getElementById("trigger3");
+    const trigger4 = document.getElementById("trigger4");
 
     const observer1 = new IntersectionObserver(entries => {
         entries.forEach(entry => {
+            const targetId = entry.target.getAttribute("data-target");
+            const targrtElement = document.getElementById(targetId);
             if (entry.isIntersecting) {
-                entry.target.classList.remove("left-9999");
+                targrtElement.classList.remove("left-9999");
             } else {
-                entry.target.classList.add("left-9999");
+                targrtElement.classList.add("left-9999");
             }
         });
-    }, {rootMargin: '-100px 0px -100px 0px'});
+    }, {rootMargin: '600px 0px 500px 0px'});
 
     const observer2 = new IntersectionObserver(entries => {
         entries.forEach(entry => {
+            const targetId = entry.target.getAttribute("data-target");
+            const targrtElement = document.getElementById(targetId);
             if (entry.isIntersecting) {
-                entry.target.classList.remove("left-9999");
+                targrtElement.classList.remove("left-9999");
             } else {
-                entry.target.classList.add("left-9999");
+                targrtElement.classList.add("left-9999");
             }
         });
-    }, {rootMargin: '-100px 0px -250px 0px'});
+    }, {rootMargin: '550px 0px 500px 0px'});
 
     const observer3 = new IntersectionObserver(entries => {
         entries.forEach(entry => {
+            const targetId = entry.target.getAttribute("data-target");
+            const targrtElement = document.getElementById(targetId);
             if (entry.isIntersecting) {
-                entry.target.classList.remove("left-9999");
+                targrtElement.classList.remove("left-9999");
             } else {
-                entry.target.classList.add("left-9999");
+                targrtElement.classList.add("left-9999");
             }
         });
-    }, {rootMargin: '-100px 0px -400px 0px'});
+    }, {rootMargin: '500px 0px 600px 0px'});
 
-    const observer4 = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.remove("left-9999");
-            } else {
-                entry.target.classList.add("left-9999");
-            }
-        });
-    }, {rootMargin: '-200px 0px -550px 0px'});
-
-    observer1.observe(box1);
-    observer2.observe(box2);
-    observer3.observe(box3);
-    observer4.observe(box4);
+    observer1.observe(trigger1);
+    observer2.observe(trigger2);
+    observer2.observe(trigger3);
+    observer2.observe(trigger4);
 
     const canvas = document.querySelector("canvas.shoe-animation-canvas");
     const ctx = canvas.getContext("2d");
